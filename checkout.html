@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ArtExpo - Оформление заказа</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>  
+    <body>
+        <header class="header">
+            <nav class="nav">
+                 <a href="index.html" target="_blank">Главная</a>
+                 <a href="index.html#exhibitions" target="_blank">Товары</a>
+                 <a href="cart.html">Корзина (<span id="cart-count">0</span>)</a>
+                 <a href="register.html" target="_blank">Регистрация</a>
+                 <a href="checkout.html" target="_blank">Оформление заказа</a>
+            </nav>
+        </header>
+
+        <!-- Исправлено: did -> div -->
+        <div class="checkout-form">
+            <h2>Оформление заказа</h2>
+            <form id="checkout-form">
+                 <div class="form-group">
+                    <label>ФИО</label>
+                    <input type="text" id="fullname" required>
+                </div>
+                <div class="form-group">
+                    <label>Email для отправки билетов</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Способ оплаты</label>
+                    <select id="payment">
+                        <option value="card">Банковская карта</option>
+                        <option value="cash">Наличные в кассе</option>
+                    </select>
+                </div>
+                <button type="submit">Подтвердить бронирование</button>
+                <div id="checkout-message"></div>
+            </form>
+        </div>
+
+        <!-- Добавлен обработчик формы -->
+        <script>
+            document.getElementById('checkout-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const fullname = document.getElementById('fullname').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const msgDiv = document.getElementById('checkout-message');
+
+                if (!fullname || !email) {
+                    msgDiv.innerHTML = '<div class="error-message">Заполните все обязательные поля</div>';
+                    return;
+                }
+                // Простая проверка email
+                const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    msgDiv.innerHTML = '<div class="error-message">Введите корректный email</div>';
+                    return;
+                }
+
+                // Очистка корзины
+                localStorage.removeItem('cart');
+                // Обновление счётчика на других вкладках (опционально)
+                localStorage.setItem('cart_updated', Date.now());
+
+                msgDiv.innerHTML = '<div class="success-message">Билеты забронированы! Билеты отправлены на указанный email.</div>';
+                
+                // Перенаправление на главную через 2 секунды
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            });
+        </script>
+
+        <script src="script.js"></script>
+    </body>
+</html>

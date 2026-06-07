@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art - Главная</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="#exhibitions">Товары</a>
+            <a href="cart.html" target="_blank">Корзина (<span id="cart-count">0</span>)</a>
+            <a href="register.html">Зарегистрироваться</a>
+            <a href="checkout.html">Оформление заказа</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="welcome-text">
+            <h2>Добро пожаловать в Art!</h2>
+            <p>Art — это современное выставочное пространство, где переплетаются классическое искусство и новые медиа.</p>
+        </div>
+        <div class="about-org">
+            <p>Мы организуем выставки мирового уровня, поддерживаем молодых художников и создаём уникальную атмосферу для ценителей искусства. Наши экспозиции регулярно обновляются, а экскурсии проводят профессиональные искусствоведы.</p>
+        </div>
+
+        <div class="exhibitions-grid" id="exhibitions">
+            <div class="exhibition-card">
+                <h3>Звездная ночь</h3>
+                <img src="i/image1.jpg" alt="Звездная ночь">
+                <div class="avtor">Винсент Ван Гог</div>
+                <div class="date">1889 год</div>
+                <!-- ДОБАВЛЕН data-image -->
+                <button class="book-btn" data-id="1" data-name="Звездная ночь" data-price="500" data-image="i/image1.jpg">Забронировать</button>
+            </div>
+            <div class="exhibition-card">
+                <h3>Черный квадрат</h3>
+                <img src="i/image2.png" alt="Черный квадрат">
+                <div class="avtor">Казимир Малевич</div>
+                <div class="date">1915 год</div>
+                <button class="book-btn" data-id="2" data-name="Черный квадрат" data-price="700" data-image="i/image2.png">Забронировать</button>
+            </div>
+            <div class="exhibition-card">
+                <h3>Девочка с персиками</h3>
+                <img src="i/image3.jpg" alt="Девочка с персиками">
+                <div class="avtor">Валентин Александрович Серов</div>
+                <div class="date">1887 год</div>
+                <button class="book-btn" data-id="3" data-name="Девочка с персиками" data-price="400" data-image="i/image3.jpg">Забронировать</button>
+            </div>
+            <div class="exhibition-card">
+                <h3>Девушка с жемчужной сережкой</h3>
+                <img src="i/image4.jpg" alt="Девушка с жемчужной сережкой">
+                <div class="avtor">Ян Вермеер</div>
+                <div class="date">1665 год</div>
+                <button class="book-btn" data-id="4" data-name="Девушка с жемчужной сережкой" data-price="600" data-image="i/image4.jpg">Забронировать</button>
+            </div>
+            <div class="exhibition-card">
+                <h3>Постоянство памяти</h3>
+                <img src="i/image5.jpg" alt="Постоянство памяти">
+                <div class="avtor">Сальвадор Дали</div>
+                <div class="date">1931 год</div>
+                <button class="book-btn" data-id="5" data-name="Постоянство памяти" data-price="800" data-image="i/image5.jpg">Забронировать</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
